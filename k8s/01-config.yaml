@@ -1,0 +1,21 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: booknest-config
+  namespace: booknest
+data:
+  BOOK_DB_URL: jdbc:postgresql://book-db:5432/books_db
+  BORROW_DB_URL: jdbc:postgresql://borrow-db:5432/borrow_db
+  BOOK_SERVICE_URL: http://book-service:8081
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: booknest-db
+  namespace: booknest
+type: Opaque
+stringData:
+  username: postgres
+  password: admin
