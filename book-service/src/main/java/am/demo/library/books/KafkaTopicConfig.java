@@ -14,7 +14,6 @@ public class KafkaTopicConfig {
         return new org.springframework.kafka.listener.DefaultErrorHandler(
                 new org.springframework.util.backoff.FixedBackOff(2000L, org.springframework.util.backoff.FixedBackOff.UNLIMITED_ATTEMPTS));
     }
-
     @Bean
     NewTopic bookBorrowedTopic() {
         return TopicBuilder.name(TOPIC).partitions(1).replicas(1).build();
